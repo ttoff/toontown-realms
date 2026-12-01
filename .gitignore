@@ -79,7 +79,6 @@ hotkeys.toml
 /leveleditor
 rtm.prc
 rtm.py
-/toontown/leveleditor
 toontown/toon/RobotToonManager.py
 toontown/toon/RobotToon.py
 _hotkeys.json
@@ -96,3 +95,10 @@ dcdata.py
 /main.dist
 /offline.dist
 offline.exe
+/offline.installer-build
+/offline.build_test
+offline.AppImage
+offline.dist.zip
+/offline.dist_TEST
+/OFFLIN~1.installer-build
+offline-setup.exe
