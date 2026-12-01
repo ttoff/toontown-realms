@@ -1,14 +1,14 @@
-from panda3d.core import *
-from panda3d.toontown import *
-from direct.gui.DirectGui import *
 from direct.directnotify import DirectNotifyGlobal
 from direct.fsm import StateData
-import string
-import subprocess
-import sys
-from otp.otpbase import OTPLocalizer
+from direct.gui import DirectGuiGlobals
+from direct.gui.DirectGui import *
+from panda3d.core import *
+from panda3d.toontown import *
+
 from otp.otpbase import OTPGlobals
+from otp.otpbase import OTPLocalizer
 from otp.uberdog import RejectCode
+
 globalFriendSecret = None
 AccountSecret = 0
 AvatarSecret = 1
@@ -65,7 +65,6 @@ class FriendSecret(DirectFrame, StateData.StateData):
         del self.enterSecret
         del self.ok1
         del self.ok2
-        del self.copyButton
         del self.cancel
         del self.secretText
         del self.avatarButton
@@ -124,14 +123,8 @@ class FriendSecret(DirectFrame, StateData.StateData):
                     pass
 
             self.changeOptions = ShowHide()
-        self.ok2 = DirectButton(parent=self, relief=None, image=(guiButton.find('**/QuitBtn_UP'), guiButton.find('**/QuitBtn_DN'), guiButton.find('**/QuitBtn_RLVR')), image_scale=OTPLocalizer.FSok2, text=OTPLocalizer.FriendSecretOK, text_scale=0.06, text_pos=(0, -0.02), pos=(-0.2, 0, -0.57), command=self.__ok2)
+        self.ok2 = DirectButton(parent=self, relief=None, image=(guiButton.find('**/QuitBtn_UP'), guiButton.find('**/QuitBtn_DN'), guiButton.find('**/QuitBtn_RLVR')), image_scale=OTPLocalizer.FSok2, text=OTPLocalizer.FriendSecretOK, text_scale=0.06, text_pos=(0, -0.02), pos=(0.0, 0, -0.57), command=self.__ok2)
         self.ok2.hide()
-        self.copyButton = DirectButton(parent=self, relief=None, image=(guiButton.find('**/QuitBtn_UP'),
-                                                                        guiButton.find('**/QuitBtn_DN'),
-                                                                        guiButton.find('**/QuitBtn_RLVR')),
-                                       image_scale=OTPLocalizer.FSok2, text=OTPLocalizer.FriendSecretCopy,
-                                       text_scale=0.06, text_pos=(0, -0.02), pos=(0.2, 0, -0.57), command=self.__copyButton)
-        self.copyButton.hide()
         self.ok2.hide()
         self.cancel = DirectButton(parent=self, relief=None, text=OTPLocalizer.FriendSecretCancel, image=(guiButton.find('**/QuitBtn_UP'), guiButton.find('**/QuitBtn_DN'), guiButton.find('**/QuitBtn_RLVR')), image_scale=OTPLocalizer.FScancel, text_scale=0.06, text_pos=(0, -0.02), pos=(0, 0, -0.57), command=self.__cancel)
         self.cancel.hide()
@@ -177,7 +170,6 @@ class FriendSecret(DirectFrame, StateData.StateData):
         self.cancelButton.show()
         self.ok1.show()
         self.ok2.hide()
-        self.copyButton.hide()
         self.cancel.hide()
         self.nextText.hide()
         self.secretText.hide()
@@ -257,7 +249,6 @@ class FriendSecret(DirectFrame, StateData.StateData):
         self.cancel.hide()
         self.ok1.hide()
         self.ok2.show()
-        self.copyButton.show()
 
     def __gotAccountSecret(self, secret):
         self.ignore(OTPGlobals.PlayerFriendNewSecretEvent)
@@ -349,19 +340,6 @@ class FriendSecret(DirectFrame, StateData.StateData):
 
     def __ok2(self):
         self.exit()
-
-    def __copyButton(self):
-        if sys.platform == 'win32':
-            cmd = 'echo ' + self.secretText['text'].strip() + '|clip'
-        elif sys.platform == 'darwin':
-            cmd = 'cat ' + self.secretText['text'].strip() + '| pbcopy'
-        else:
-            cmd = 'cat ' + self.secretText['text'].strip() + '| xclip -selection clipboard'
-        try:
-            cmdExec = subprocess.check_call(cmd, shell=True)
-            return cmdExec
-        except subprocess.CalledProcessError:
-            localAvatar.setSystemMessage(0, OTPLocalizer.FriendSecretCopyFailure)
 
     def __cancel(self):
         self.exit()

@@ -85,9 +85,9 @@ def sortData():
     allassets = []
     for p in [3, 3.5, 4, 5, 5.5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 14.5]:
         assets = glob.glob(f'phase_{p}/data/**/?*.*', recursive = True)
-        assets = glob.glob(f'phase_{p}/models/**/?*.rgb', recursive = True)
-        assets = glob.glob(f'phase_{p}/models/**/?*.cur', recursive = True)
-        assets = glob.glob(f'phase_{p}/models/**/?*.ico', recursive = True)
+        assets.extend(glob.glob(f'phase_{p}/models/**/?*.rgb', recursive = True))
+        assets.extend(glob.glob(f'phase_{p}/models/**/?*.cur', recursive = True))
+        assets.extend(glob.glob(f'phase_{p}/models/**/?*.ico', recursive = True))
         assets.extend(glob.glob(f'phase_{p}/dna/**/?*.*', recursive = True))
         assets.extend(glob.glob(f'phase_{p}/etc/**/?*.*', recursive = True))
         assets.extend(glob.glob(f'phase_{p}/filters/**/?*.*', recursive = True))
