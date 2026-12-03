@@ -8407,6 +8407,9 @@ SettingEnum_EChatFilterMode__DEFAULT = 'Realm Default'
 SettingEnum_EChatFilterMode__CENSOR = 'Censor Profanity'
 SettingEnum_EChatFilterMode__WHITELIST = 'Whitelist'
 
+SettingEnum_EServerChatFilterMode__DEFAULT = 'None'
+SettingEnum_EServerChatFilterMode__CENSOR = 'Censor Profanity'
+SettingEnum_EServerChatFilterMode__WHITELIST = 'Whitelist'
 
 # GAME
 Setting_bSmoothThrowing = 'Smooth Throwing'

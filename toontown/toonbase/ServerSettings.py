@@ -40,6 +40,11 @@ class EStartingArea(IntEnum):
     TOONLAND_FUNNY_FARM = 31000
 
 
+class EServerChatFilterMode(IntEnum):
+    DEFAULT = 0
+    CENSOR = 1
+    WHITELIST = 2
+
 # == ACCESS ==
 class ServerPassword(StringSetting):
     SETTINGS_FILE = ServerSettingsManager
@@ -96,8 +101,8 @@ class MagicWordCooldownBypassMinimumAccess(StringSetting):
 class ChatFilterMode(EnumSetting):
     SETTINGS_FILE = ServerSettingsManager
     CATEGORY = SettingsCategory.SERVER_MODERATION
-    ENUM = EChatFilterMode
-    DEFAULT = EChatFilterMode.DEFAULT
+    ENUM = EServerChatFilterMode
+    DEFAULT = EServerChatFilterMode.DEFAULT
 
 class BanHardwareIDs(BoolSetting):
     SETTINGS_FILE = ServerSettingsManager
