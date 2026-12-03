@@ -106,256 +106,247 @@ class ClientSettingsMgr(TOMLSettings):
 
     def __init__(self):
         TOMLSettings.__init__(self, 'client.toml')
-        self.settings = []
 
 
 ClientSettingsManager = ClientSettingsMgr()
 
 # == GAME ==
-SmoothThrowing = BoolSetting(
-    "SmoothThrowing",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class SmoothThrowing(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-AllowServerPATScreens = BoolSetting(
-    "AllowServerPATScreens",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class AllowServerPATScreens(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-MagicWordActivator = IntegerSetting(
-    "MagicWordActivator",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    default = 0,
-    minVal = 0,
-    maxVal = 5
-)
+class MagicWordActivator(IntegerSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = 0
+    MIN = 0
+    MAX = 5
 
-PropGeneratorCollisions = BoolSetting(
-    "PropGeneratorCollisions",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True,
-    changeWarning = SettingsWarning.SWReload
-)
+class PropGeneratorCollisions(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
+    CHANGE_WARNING = SettingsWarning.SWReload
 
-DefaultCameraMode = EnumSetting(
-    "DefaultCameraMode",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    enum = ECameraMode,
-    default = ECameraMode.ORBITAL
-)
+class DefaultCameraMode(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    ENUM = ECameraMode
+    DEFAULT = ECameraMode.ORBITAL
 
-ScreenshotFormat = EnumSetting(
-    "ScreenshotFormat",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    enum = EScreenshotFormat,
-    default = EScreenshotFormat.JPG
-)
+class ScreenshotFormat(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    ENUM = EScreenshotFormat
+    DEFAULT = EScreenshotFormat.JPG
 
-ScreenshotDirectory = EnumSetting(
-    "ScreenshotDirectory",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    enum = EScreenshotDirectory,
-    default = EScreenshotDirectory.GAME
-)
+class ScreenshotDirectory(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    ENUM = EScreenshotDirectory
+    DEFAULT = EScreenshotDirectory.GAME
 
-TeleportGreeting = EnumSetting(
-    "TeleportGreeting",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    enum = ETeleportGreeting,
-    default = ETeleportGreeting.HI
-)
+class TeleportGreeting(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    ENUM = ETeleportGreeting
+    DEFAULT = ETeleportGreeting.HI
 
-DiscordRPC = BoolSetting(
-    "WantDiscordRPC",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class WantDiscordRPC(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
 # == AUDIO ==
-MusicEnabled = BoolSetting(
-    "MusicEnabled",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = True,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
 
-MusicVolume = FloatSetting(
-    "MusicVolume",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = 0.35,
-    minVal = 0.0,
-    maxVal = 1.0,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
+class MusicEnabled(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = True
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class MusicVolume(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = 0.35
+    MIN = 0.0
+    MAX = 1.0
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeMasterEnabled(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = True
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeMaster(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = 0.35
+    MIN = 0.0
+    MAX = 1.0
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeSFXEnabled(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = True
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeSFX(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = 1.0
+    MIN = 0.0
+    MAX = 1.0
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeDialogEnabled(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = True
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeDialog(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = 1.0
+    MIN = 0.0
+    MAX = 1.0
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeBattleEnabled(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = True
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeBattle(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = 1.0
+    MIN = 0.0
+    MAX = 1.0
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeEnvironmentEnabled(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = True
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeEnvironment(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = 1.0
+    MIN = 0.0
+    MAX = 1.0
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeStreetPropsEnabled(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = True
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeStreetProps(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = 1.0
+    MIN = 0.0
+    MAX = 1.0
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeGuiEnabled(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = True
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
+
+class VolumeGui(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = 1.0
+    MIN = 0.0
+    MAX = 1.0
+
+    @classmethod
+    def onUpdate(cls, value):
+        base.updateSfxMgrs()
 
 
-def __updateSFXVolume(val: float):
-    for sfxManager in base.sfxManagerList:
-        sfxManager.setVolume(val)
+class ToonChatSounds(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = True
 
-VolumeMasterEnabled = BoolSetting(
-    "VolumeMasterEnabled",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = True,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
+class PropSounds(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = True
 
-VolumeMaster = FloatSetting(
-    "VolumeMaster",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = 0.35,
-    minVal = 0.0,
-    maxVal = 1.0,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
+class TextToSpeechEnabled(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = False
 
-VolumeSFXEnabled = BoolSetting(
-    "VolumeSFXEnabled",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = True,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-
-VolumeSFX = FloatSetting(
-    "VolumeSFX",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = 1.0,
-    minVal = 0.0,
-    maxVal = 1.0,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-
-VolumeDialogEnabled = BoolSetting(
-    "VolumeDialogEnabled",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = True,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-VolumeDialog = FloatSetting(
-    "VolumeDialog",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = 1.0,
-    minVal = 0.0,
-    maxVal = 1.0,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-
-VolumeBattleEnabled = BoolSetting(
-    "VolumeBattleEnabled",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = True,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-VolumeBattle = FloatSetting(
-    "VolumeBattle",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = 1.0,
-    minVal = 0.0,
-    maxVal = 1.0,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-
-VolumeEnvironmentEnabled = BoolSetting(
-    "VolumeEnvironmentEnabled",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = True,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-VolumeEnvironment = FloatSetting(
-    "VolumeEnvironment",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = 1.0,
-    minVal = 0.0,
-    maxVal = 1.0,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-
-VolumeStreetPropsEnabled = BoolSetting(
-    "VolumeStreetPropsEnabled",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = True,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-VolumeStreetProps = FloatSetting(
-    "VolumeStreetProps",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = 1.0,
-    minVal = 0.0,
-    maxVal = 1.0,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-
-VolumeGuiEnabled = BoolSetting(
-    "VolumeGuiEnabled",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = True,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-VolumeGui = FloatSetting(
-    "VolumeGui",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = 1.0,
-    minVal = 0.0,
-    maxVal = 1.0,
-    onUpdate = lambda _: base.updateSfxMgrs()
-)
-
-ToonChatSounds = BoolSetting(
-    "ToonChatSounds",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = True
-)
-
-PropSounds = BoolSetting(
-    "PropSounds",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = True
-)
-
-TextToSpeechEnabled = BoolSetting(
-    "TextToSpeechEnabled",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = False
-)
-
-TextToSpeechVolume = FloatSetting(
-    "TextToSpeechVolume",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = 0.35,
-    minVal = 0.0,
-    maxVal = 1.0
-)
+class TextToSpeechVolume(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = 0.35
+    MIN = 0.0
+    MAX = 1.0
 
 
 def getDefaultTTSPath() -> str:
@@ -371,541 +362,403 @@ def getDefaultTTSPath() -> str:
         defaultPath = ''
     return defaultPath
 
-TextToSpeechPath = StringSetting(
-    "TextToSpeechPath",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = getDefaultTTSPath()
-)
+class TextToSpeechPath(StringSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = getDefaultTTSPath()
 
-JapanDialog = BoolSetting(
-    "JapanDialog",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOUND,
-    default = False
-)
+class JapanDialog(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOUND
+    DEFAULT = False
 
 # == VIDEO ==
-DisplayMode = EnumSetting(
-    "DisplayMode",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    enum = EDisplayMode,
-    default = EDisplayMode.WINDOWED
-)
+class DisplayMode(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    ENUM = EDisplayMode
+    DEFAULT = EDisplayMode.WINDOWED
 
-Resolution = ListSetting(
-    "Resolution",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    listType = int,
-    default = [1280, 720],
-    length = 2
-)
+class Resolution(ListSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    TYPE = int
+    DEFAULT = [1280, 720]
+    LENGTH = 2
 
-AnisotropicFiltering = EnumSetting(
-    "AnisotropicFiltering",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    enum = EAnisotropicFiltering,
-    default = EAnisotropicFiltering.AF_4x,
-    changeWarning = SettingsWarning.SWRestart
-)
+class AnisotropicFiltering(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    ENUM = EAnisotropicFiltering
+    DEFAULT = EAnisotropicFiltering.AF_4x
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-AntiAliasing = EnumSetting(
-    "AntiAliasing",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    enum = EAntiAliasing,
-    default = EAntiAliasing.MSAA_2x,
-    changeWarning = SettingsWarning.SWRestart
-)
+class AntiAliasing(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    ENUM = EAntiAliasing
+    DEFAULT = EAntiAliasing.MSAA_2x
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-AspectRatio = EnumSetting(
-    "AspectRatio",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    enum = EAspectRatio,
-    default = EAspectRatio.ADAPTIVE,
-    onUpdate = lambda val: base.setAspectRatio(ASPECT_RATIOS[val])
-)
+class AspectRatio(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    ENUM = EAspectRatio
+    DEFAULT = EAspectRatio.ADAPTIVE
 
+    @classmethod
+    def onUpdate(cls, value):
+        base.setAspectRatio(ASPECT_RATIOS[value])
 
-def __updateShtickerBookBackground(val: List[int]):
-    base.cr.makeACogEgg = val == [0, 0, 0, 0]
+class ShtickerBookBackground(ListSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    TYPE = int
+    DEFAULT = [266, 87, 40, 70]
+    LENGTH = 4
 
-    if hasattr(base, 'localAvatar'):
-        col = val
-        if col[3] == 1.0:
-            base.render.hide()
-        else:
-            base.render.show()
-        base.localAvatar.book.background.setColor(Vec4(*hsvToRgb(*val)))
+    @classmethod
+    def onUpdate(cls, value: List[int]):
+        base.cr.makeACogEgg = value == [0, 0, 0, 0]
 
-ShtickerBookBackground = ListSetting(
-    "ShtickerBookBackground",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    listType = int,
-    default = [266, 87, 40, 70],
-    length = 4,
-    onUpdate = __updateShtickerBookBackground
-)
+        if hasattr(base, 'localAvatar'):
+            if value[3] == 1.0:
+                base.render.hide()
+            else:
+                base.render.show()
+            base.localAvatar.book.background.setColor(Vec4(*hsvToRgb(*value)))
 
+class ShtickerBookScale(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = 1.0
+    MIN = 0.9
+    MAX = 1.1
 
-def __updateShtickerBookScale():
-    """
-    Force the book to update live, the book itself only checks when opened
-    """
-    if hasattr(base, 'localAvatar') and hasattr(base.localAvatar, 'book'):
-        base.localAvatar.book.updateScale()
+    @classmethod
+    def onUpdate(cls, value):
+        # Force the book to update live, the book itself only checks when opened
+        if hasattr(base, 'localAvatar') and hasattr(base.localAvatar, 'book'):
+            base.localAvatar.book.updateScale()
 
-ShtickerBookScale = FloatSetting(
-    "ShtickerBookScale",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    default = 1.0,
-    minVal = 0.9,
-    maxVal = 1.1,
-    onUpdate = lambda _: __updateShtickerBookScale()
-)
+class PropSpawnerGUIScale(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    DEFAULT = 1.0
+    MIN = 0.75
+    MAX = 1.0
 
-PropSpawnerGUIScale = FloatSetting(
-    "PropSpawnerGUIScale",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    default = 1.0,
-    minVal = 0.75,
-    maxVal = 1.0
-)
+class SmoothAnimations(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    DEFAULT = True
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-SmoothAnimations = BoolSetting(
-    "SmoothAnimations",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    default = True,
-    changeWarning = SettingsWarning.SWRestart
-)
+class StreetMapOpacity(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    DEFAULT = 1.0
+    MIN = 0.25
+    MAX = 1.0
 
-StreetMapOpacity = FloatSetting(
-    "StreetMapOpacity",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    default = 1.0,
-    minVal = 0.25,
-    maxVal = 1.0
-)
+class VerticalSync(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    DEFAULT = True
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-VerticalSync = BoolSetting(
-    "VerticalSync",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    default = True,
-    changeWarning = SettingsWarning.SWRestart
-)
+class VisualizeCollisionGenerators(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    DEFAULT = True
 
-VisualizeCollisionGenerators = BoolSetting(
-    "VisualizeCollisionGenerators",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    default = True
-)
+class CameraFOV(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    DEFAULT = 39
+    MIN = 30
+    MAX = 120
 
-CameraFOV = FloatSetting(
-    "CameraFOV",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    default = 39,
-    minVal = 30,
-    maxVal = 120
-)
+class ReflectionQuality(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    ENUM = EReflectionQuality
+    DEFAULT = EReflectionQuality.MEDIUM
+    CHANGE_WARNING = SettingsWarning.SWReload
 
-ReflectionQuality = EnumSetting(
-    "ReflectionQuality",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    enum = EReflectionQuality,
-    default = EReflectionQuality.MEDIUM,
-    changeWarning = SettingsWarning.SWReload
-)
+class AvatarLODs(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    DEFAULT = True
+    CHANGE_WARNING = SettingsWarning.SWReload
 
-AvatarLODs = BoolSetting(
-    "AvatarLODs",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    default = True,
-    changeWarning = SettingsWarning.SWReload
-)
+class AvatarFrustumCulling(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    DEFAULT = False
+    CHANGE_WARNING = SettingsWarning.SWReload
 
-AvatarFrustumCulling = BoolSetting(
-    "AvatarFrustumCulling",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    default = False,
-    changeWarning = SettingsWarning.SWReload
-)
+class GUIAnimations(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    DEFAULT = True
 
-GUIAnimations = BoolSetting(
-    "GUIAnimations",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    default = True
-)
-
-FrameRateCap = EnumSetting(
-    "FrameRateCap",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.VIDEO,
-    enum = EMaxFPS,
-    default = EMaxFPS.LOCKED_165
-)
+class FrameRateCap(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.VIDEO
+    ENUM = EMaxFPS
+    DEFAULT = EMaxFPS.LOCKED_165
 
 # == SOCIAL ==
-AcceptingNewFriends = BoolSetting(
-    "AcceptingNewFriends",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOCIAL,
-    default = True
-)
+class AcceptingNewFriends(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOCIAL
+    DEFAULT = True
 
-AcceptingNonFriendWhispers = BoolSetting(
-    "AcceptingNonFriendWhispers",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOCIAL,
-    default = True
-)
+class AcceptingNonFriendWhispers(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOCIAL
+    DEFAULT = True
 
-GlobalChatPopups = BoolSetting(
-    "GlobalChatPopups",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOCIAL,
-    default = True
-)
+class GlobalChatPopups(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOCIAL
+    DEFAULT = True
 
-LoginMessages = EnumSetting(
-    "LoginMessages",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOCIAL,
-    enum = ELoginPopupTypes,
-    default = ELoginPopupTypes.EVERYONE
-)
+class LoginMessages(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOCIAL
+    ENUM = ELoginPopupTypes
+    DEFAULT = ELoginPopupTypes.EVERYONE
 
-TeleportRequests = EnumSetting(
-    "TeleportRequests",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOCIAL,
-    enum = ETeleportRequestTypes,
-    default = ETeleportRequestTypes.EVERYONE
-)
+class TeleportRequests(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOCIAL
+    ENUM = ETeleportRequestTypes
+    DEFAULT = ETeleportRequestTypes.EVERYONE
 
-ChatFilterMode = EnumSetting(
-    "ChatFilterMode",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SOCIAL,
-    enum = EChatFilterMode,
-    default = EChatFilterMode.CENSOR
-)
+class ChatFilterMode(EnumSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SOCIAL
+    ENUM = EChatFilterMode
+    DEFAULT = EChatFilterMode.CENSOR
 
 # == CONTROLS ==
-DoorInteraction = BoolSetting(
-    "DoorInteraction",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.CONTROL,
-    default = True
-)
+class DoorInteraction(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.CONTROL
+    DEFAULT = True
 
-NPCInteraction = BoolSetting(
-    "NPCInteraction",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.CONTROL,
-    default = True
-)
+class NPCInteraction(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.CONTROL
+    DEFAULT = True
 
-ActivityInteraction = BoolSetting(
-    "ActivityInteraction",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.CONTROL,
-    default = True
-)
+class ActivityInteraction(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.CONTROL
+    DEFAULT = True
 
-CogInteraction = BoolSetting(
-    "CogInteraction",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.CONTROL,
-    default = False
-)
+class CogInteraction(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.CONTROL
+    DEFAULT = False
 
-CameraSensitivity = FloatSetting(
-    "CameraSensitivity",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.CONTROL,
-    default = 0.24,
-    minVal = 0.1,
-    maxVal = 1.0
-)
+class CameraSensitivity(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.CONTROL
+    DEFAULT = 0.24
+    MIN = 0.1
+    MAX = 1.0
 
 # == HIDDEN ==
-LastWelcomeVersion = StringSetting(
-    "LastWelcomeVersion",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.HIDDEN,
-    default = '0'
-)
+class LastWelcomeVersion(StringSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.HIDDEN
+    DEFAULT = '0'
 
-SoftwareMode = BoolSetting(
-    "SoftwareMode",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.HIDDEN,
-    default = False
-)
+class SoftwareMode(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.HIDDEN
+    DEFAULT = False
 
-MickeyModeEasterEgg = BoolSetting(
-    "MickeyModeEasterEgg",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.HIDDEN,
-    default = False
-)
+class MickeyModeEasterEgg(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.HIDDEN
+    DEFAULT = False
 
-SmootherDelay = FloatSetting(
-    "SmootherDelay",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.HIDDEN,
-    default = 0.2,
-    minVal = 0.0,
-    maxVal = 1.0
-)
+class SmootherDelay(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.HIDDEN
+    DEFAULT = 0.2
+    MIN = 0.0
+    MAX = 1.0
 
-PositionSendRate = FloatSetting(
-    "PositionSendRate",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.HIDDEN,
-    default = 0.04,
-    minVal = 0.0,
-    maxVal = 1.0
-)
+class PositionSendRate(FloatSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.HIDDEN
+    DEFAULT = 0.04
+    MIN = 0.0
+    MAX = 1.0
 
-DistancedDialog = BoolSetting(
-    "DistancedDialog",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.HIDDEN,
-    default = False
-)
+class DistancedDialog(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.HIDDEN
+    DEFAULT = False
 
-SelectedAccount = StringSetting(
-    "SelectedAccount",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.HIDDEN,
-    default = ''
-)
+class SelectedAccount(StringSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.HIDDEN
+    DEFAULT = ''
 
-ThreadedNetwork = BoolSetting(
-    "ThreadedNetwork",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.HIDDEN,
-    default = True
-)
+class ThreadedNetwork(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.HIDDEN
+    DEFAULT = True
 
-LastDirectConnectAddress = StringSetting(
-    "LastDirectConnectAddress",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.HIDDEN,
-    default = ''
-)
+class LastDirectConnectAddress(StringSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.HIDDEN
+    DEFAULT = ''
 
 # == SAVED ==
-FavoriteProps = ListSetting(
-    "FavoriteProps",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SAVED,
-    listType = str,
-    default = []
-)
+class FavoriteProps(ListSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SAVED
+    TYPE = str
+    DEFAULT = []
 
-SavedPropTextures = ListSetting(
-    "SavedPropTextures",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SAVED,
-    listType = str,
-    default = []
-)
+class SavedPropTextures(ListSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SAVED
+    TYPE = str
+    DEFAULT = []
 
-SavedSwatches = ListSetting(
-    "SavedSwatches",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SAVED,
-    listType = list,
-    default = []
-)
+class SavedSwatches(ListSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SAVED
+    TYPE = list
+    DEFAULT = []
 
-FavoriteMagicWords = ListSetting(
-    "FavoriteMagicWords",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.SAVED,
-    listType = str,
-    default = []
-)
+class FavoriteMagicWords(ListSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.SAVED
+    TYPE = str
+    DEFAULT = []
 
 # == RETRO ==
-NewStreetBattleMusic = BoolSetting(
-    "NewStreetBattleMusic",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True
-)
+class NewStreetBattleMusic(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
 
-EstateMusic = BoolSetting(
-    "EstateMusic",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True,
-    changeWarning = SettingsWarning.SWEstate
-)
+class EstateMusic(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
+    CHANGE_WARNING = SettingsWarning.SWEstate
 
-EstatePopsicleTreasures = BoolSetting(
-    "EstatePopsicleTreasures",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True,
-    changeWarning = SettingsWarning.SWEstate
-)
+class EstatePopsicleTreasures(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
+    CHANGE_WARNING = SettingsWarning.SWEstate
 
-UpdatedMap = BoolSetting(
-    "UpdatedMap",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True,
-    changeWarning = SettingsWarning.SWRestart
-)
+class UpdatedMap(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-NewSpeedchatPhrases = BoolSetting(
-    "NewSpeedchatPhrases",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True,
-    changeWarning = SettingsWarning.SWRestart
-)
+class NewSpeedchatPhrases(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-NewRecordColor = BoolSetting(
-    "NewRecordColor",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True
-)
+class NewRecordColor(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
 
-CogBattlePanels = BoolSetting(
-    "CogBattlePanels",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True
-)
+class CogBattlePanels(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
 
-PhotoAlbumPage = BoolSetting(
-    "PhotoAlbumPage",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True,
-    changeWarning = SettingsWarning.SWRestart
-)
+class PhotoAlbumPage(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-CEOTableSquish = BoolSetting(
-    "CEOTableSquish",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True
-)
+class CEOTableSquish(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
 
-BetaPlaygroundInterface = BoolSetting(
-    "BetaPlaygroundInterface",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True
-)
+class BetaPlaygroundInterface(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
 
-BetaPlaygroundMovement = BoolSetting(
-    "BetaPlaygroundMovement",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True
-)
+class BetaPlaygroundMovement(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
 
-ClassicPickAToon = BoolSetting(
-    "ClassicPickAToon",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = False,
-    changeWarning = SettingsWarning.SWRestart
-)
+class ClassicPickAToon(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = False
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-ClassicLoadingScreen = BoolSetting(
-    "ClassicLoadingScreen",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = False,
-    changeWarning = SettingsWarning.SWRestart
-)
+class ClassicLoadingScreen(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = False
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-ClassicMakeAToon = BoolSetting(
-    "ClassicMakeAToon",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = False
-)
+class ClassicMakeAToon(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = False
 
-ClassicNametags = BoolSetting(
-    "ClassicNametags",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = False,
-    changeWarning = SettingsWarning.SWRestart
-)
+class ClassicNametags(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = False
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-ClassicChatBubbles = BoolSetting(
-    "ClassicChatBubbles",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = False,
-    changeWarning = SettingsWarning.SWRestart
-)
+class ClassicChatBubbles(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = False
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-ClassicSFX = BoolSetting(
-    "ClassicSFX",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = False,
-    changeWarning = SettingsWarning.SWRestart
-)
+class ClassicSFX(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = False
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
-ClassicDogs = BoolSetting(
-    "ClassicDogs",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = False,
-    changeWarning = SettingsWarning.SWReload
-)
+class ClassicDogs(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = False
+    CHANGE_WARNING = SettingsWarning.SWReload
 
-ShowAccessoriesInPickAToon = BoolSetting(
-    "ShowAccessoriesInPickAToon",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True
-)
+class ShowAccessoriesInPickAToon(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
 
-PerPlaygroundTrolleyGagShops = BoolSetting(
-    "PerPlaygroundTrolleyGagShops",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = True
-)
+class PerPlaygroundTrolleyGagShops(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = True
 
-ClassicTrolleyGamePortraits = BoolSetting(
-    "ClassicTrolleyGamePortraits",
-    settingsFile = ClientSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = False
-)
-
-# Instantiate all classes defined here to register them.
-# A bit hacky, but better than the old system
-for item in list(globals().values()):
-    if isinstance(item, SettingBase):
-        ClientSettingsManager.settings.append(item)
+class ClassicTrolleyGamePortraits(BoolSetting):
+    SETTINGS_FILE = ClientSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = False

@@ -117,5 +117,7 @@ class EP03DistributedSellbotTowers(DistributedEpisodeZone.DistributedEpisodeZone
                     Func(base.camera.setPosHpr, Point3(-12.41, -10.08, 0.02), Point3(206.47, 0.00, 0.00)),
                     Parallel(
                         LerpPosInterval(base.camera, 3, Point3(-12.41, -10.08, 0.02)),
-                    )
+                    ),
+
+                Func(self.teleportToZone, self.zoneConnections[0]),
             )

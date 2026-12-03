@@ -51,7 +51,7 @@ class DiscordManager(DistributedObjectGlobal.DistributedObjectGlobal):
 
         cr.discordManager = self
 
-        if ClientSettings.DiscordRPC.get():
+        if ClientSettings.WantDiscordRPC.get():
             self.discordRpc = discord_rpc
         else:
             self.discordRpc = None

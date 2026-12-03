@@ -218,7 +218,7 @@ class DropdownOption(DirectButton):
         self.setting: EnumSetting = setting
 
         if isGameSetting:
-            text = DataPackManager.getLocalizedText(f'#SettingEnum_{self.setting.enum.__name__}__{self.setting.get().name}')
+            text = DataPackManager.getLocalizedText(f'#SettingEnum_{self.setting.ENUM.__name__}__{self.setting.get().name}')
             self.selectedMode = self.setting.get()
         else:
             text = ''
@@ -277,13 +277,13 @@ class DropdownOption(DirectButton):
                                   image = self.textures[1], command = self.closeDropdown, pressEffect = False)
 
         # Add the options
-        for index, option in enumerate(self.setting.enum):
+        for index, option in enumerate(self.setting.ENUM):
             # The bottom option will have it's own texture
-            if index == len(self.setting.enum) - 1:
+            if index == len(self.setting.ENUM) - 1:
                 image = self.textures[3]
             else:
                 image = self.textures[2]
-            optionName = f'#SettingEnum_{self.setting.enum.__name__}__{option.name}'
+            optionName = f'#SettingEnum_{self.setting.ENUM.__name__}__{option.name}'
             btn = DirectButton(parent = self.dropdownFrame, pos = (0, 0, -0.1 - (.1 * index)), relief = None,
                                text = DataPackManager.getLocalizedText(optionName), text_pos = (0, -0.01), text_scale = 0.05, image_scale = (.4, 1, .11),
                                image = image, command = self.chooseOption, extraArgs = [option], pressEffect = False)
@@ -322,7 +322,7 @@ class DropdownOption(DirectButton):
         self.setting.set(optionIndex)
         self.closeDropdown()
 
-        self['text'] = DataPackManager.getLocalizedText(f'#SettingEnum_{self.setting.enum.__name__}__{self.setting.get().name}')
+        self['text'] = DataPackManager.getLocalizedText(f'#SettingEnum_{self.setting.ENUM.__name__}__{self.setting.get().name}')
         if self.setting in ToontownGlobals.SettingsWarnings:
             warn = ToontownGlobals.SettingsWarnings[self.setting]
             if warn == SettingsWarning.SWRestart:
@@ -452,8 +452,7 @@ class ToggleOption(DirectButton):
         self.toggled = not self.toggled
         self.setting.set(self.toggled)
         self.updateButton()
-        if self.setting.changeWarning:
-            warn = self.setting.changeWarning
+        if warn:=self.setting.CHANGE_WARNING:
             if warn == SettingsWarning.SWRestart:
                 notice = TTLocalizer.OptionsPageRestartNotice
 
@@ -634,10 +633,10 @@ class SliderOption(DirectFrame):
         )
 
         if minimum is None:
-            minimum = self.setting.minVal
+            minimum = self.setting.MIN
 
         if maximum is None:
-            maximum = self.setting.maxVal
+            maximum = self.setting.MAX
 
         self.defineoptions(kwargs, optiondefs)
         DirectFrame.__init__(self, parent, **kwargs)

@@ -4,14 +4,13 @@ from enum import IntEnum
 
 from otp.settings.TOMLSettings import TOMLSettings
 from toontown.toonbase.ClientSettings import EChatFilterMode
-from toontown.toonbase.SettingsBase import SettingsCategory, StringSetting, ListSetting, EnumSetting, BoolSetting, IntegerSetting, FloatSetting, SettingBase
+from toontown.toonbase.SettingsBase import SettingsCategory, StringSetting, ListSetting, EnumSetting, BoolSetting, IntegerSetting, FloatSetting
 
 
 class ServerSettingsMgr(TOMLSettings):
 
     def __init__(self):
         TOMLSettings.__init__(self, 'config/server.toml')
-        self.settings = []
 
 
 ServerSettingsManager = ServerSettingsMgr()
@@ -42,429 +41,318 @@ class EStartingArea(IntEnum):
 
 
 # == ACCESS ==
-ServerPassword = StringSetting(
-    "ServerPassword",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_ACCESS,
-    default = ''
-)
+class ServerPassword(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_ACCESS
+    DEFAULT = ''
 
-WhitelistedUsers = ListSetting(
-    "WhitelistedUsers",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_ACCESS,
-    listType = str,
-    default = [],
-    length = -1
-)
+class WhitelistedUsers(ListSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_ACCESS
+    TYPE = str
+    DEFAULT = []
+    LENGTH = -1
 
-NotWhitelistedMessage = StringSetting(
-    "NotWhitelistedMessage",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_ACCESS,
-    default = "Your username is not whitelisted on this Realm."
-)
+class NotWhitelistedMessage(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_ACCESS
+    DEFAULT = "Your username is not whitelisted on this Realm."
 
-DefaultAccessLevel = StringSetting(
-    "DefaultAccessLevel",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_ACCESS,
-    default = "USER"
-)
+class DefaultAccessLevel(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_ACCESS
+    DEFAULT = "USER"
 
-MinimumAccessLevel = StringSetting(
-    "MinimumAccessLevel",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_ACCESS,
-    default = "NO_ACCESS"
-)
+class MinimumAccessLevel(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_ACCESS
+    DEFAULT = "NO_ACCESS"
 
-MaxPlayers = IntegerSetting(
-    "MaxPlayers",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_ACCESS,
-    default = 16,
-    minVal = 2,
-    maxVal = 128
-)
+class MaxPlayers(IntegerSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_ACCESS
+    DEFAULT = 16
+    MIN = 2
+    MAX = 128
 
-ServerPort = IntegerSetting(
-    "ServerPort",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_ACCESS,
-    default = 7198,
-    minVal = 7198,
-    maxVal = 7198
-)
+class ServerPort(IntegerSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_ACCESS
+    DEFAULT = 7198
+    MIN = 7198
+    MAX = 7198
 
-PropGeneratorLockMinimumAccessLevel = StringSetting(
-    "PropGeneratorLockMinimumAccessLevel",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_ACCESS,
-    default = 'MODERATOR'
-)
+class PropGeneratorLockMinimumAccessLevel(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_ACCESS
+    DEFAULT = 'MODERATOR'
 
-MagicWordCooldownBypassMinimumAccess = StringSetting(
-    "MagicWordCooldownBypassMinimumAccess",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_ACCESS,
-    default = 'MODERATOR'
-)
+class MagicWordCooldownBypassMinimumAccess(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_ACCESS
+    DEFAULT = 'MODERATOR'
 
 # == MODERATION ==
-ChatFilterMode = EnumSetting(
-    "ChatFilterMode",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_MODERATION,
-    enum = EChatFilterMode,
-    default = EChatFilterMode.DEFAULT
-)
+class ChatFilterMode(EnumSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_MODERATION
+    ENUM = EChatFilterMode
+    DEFAULT = EChatFilterMode.DEFAULT
 
-BanHardwareIDs = BoolSetting(
-    "BanHardwareIDs",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_MODERATION,
-    default = True
-)
+class BanHardwareIDs(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_MODERATION
+    DEFAULT = True
 
-BanUUIDs = BoolSetting(
-    "BanUUIDs",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_MODERATION,
-    default = True
-)
+class BanUUIDs(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_MODERATION
+    DEFAULT = True
 
-BanIPAddresses = BoolSetting(
-    "BanIPAddresses",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_MODERATION,
-    default = True
-)
+class BanIPAddresses(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_MODERATION
+    DEFAULT = True
 
-LogMagicWords = BoolSetting(
-    "LogMagicWords",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_MODERATION,
-    default = True
-)
+class LogMagicWords(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_MODERATION
+    DEFAULT = True
 
-GlobalChat = BoolSetting(
-    "GlobalChat",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class GlobalChat(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
 # == API ==
-AccessLevelEndpoint = StringSetting(
-    "AccessLevelEndpoint",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_API,
-    default = 'localdb'
-)
+class AccessLevelEndpoint(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_API
+    DEFAULT = 'localdb'
 
-ReportsEndpoint = StringSetting(
-    "ReportsEndpoint",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_API,
-    default = 'local'
-)
+class ReportsEndpoint(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_API
+    DEFAULT = 'local'
 
-ReportsEndpointAuthHeader = StringSetting(
-    "ReportsEndpointAuthHeader",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_API,
-    default = ""
-)
+class ReportsEndpointAuthHeader(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_API
+    DEFAULT = ""
 
-LoggingEndpoint = StringSetting(
-    "LoggingEndpoint",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_API,
-    default = ""
-)
+class LoggingEndpoint(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_API
+    DEFAULT = ""
 
-LoggingEndpointAuthHeader = StringSetting(
-    "LoggingEndpointAuthHeader",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_API,
-    default = ""
-)
+class LoggingEndpointAuthHeader(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_API
+    DEFAULT = ""
 
 # == DISPLAY ==
-ServerDisplayName = StringSetting(
-    "ServerDisplayName",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_DISPLAY,
-    default = 'My Realm'
-)
+class ServerDisplayName(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_DISPLAY
+    DEFAULT = 'My Realm'
 
-ServerDescription = StringSetting(
-    "ServerDescription",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_DISPLAY,
-    default = 'A Toontown Realms Realm'
-)
+class ServerDescription(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_DISPLAY
+    DEFAULT = 'A Toontown Realms Realm'
 
-ShowInPublicServerBrowser = BoolSetting(
-    "ShowInPublicServerBrowser",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_DISPLAY,
-    default = False
-)
+class ShowInPublicServerBrowser(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_DISPLAY
+    DEFAULT = False
 
-ServerIconURL = StringSetting(
-    "ServerIconURL",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.SERVER_DISPLAY,
-    default = 'https://toontownrealms.com/images/realms_icon.png'
-)
+class ServerIconURL(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.SERVER_DISPLAY
+    DEFAULT = 'https://toontownrealms.com/images/realms_icon.png'
 
 # == GAME ==
-LegitMode = BoolSetting(
-    "LegitMode",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = False
-)
+class LegitMode(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = False
 
-NerfsMode = BoolSetting(
-    "NerfsMode",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = False  # Deprecated
-)
+class NerfsMode(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = False  # Deprecated
 
-GagExperienceMultiplier = IntegerSetting(
-    "GagExperienceMultiplier",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = 1,
-    minVal = 1,
-    maxVal = 100
-)
+class GagExperienceMultiplier(IntegerSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = 1
+    MIN = 1
+    MAX = 100
 
-PerBattleGagExperienceLimit = IntegerSetting(
-    "PerBattleGagExperienceLimit",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = 200,
-    minVal = 1,
-    maxVal = 10000
-)
+class PerBattleGagExperienceLimit(IntegerSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = 200
+    MIN = 1
+    MAX = 10000
 
-DoodleExperienceMultiplier = IntegerSetting(
-    "DoodleExperienceMultiplier",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = 1,
-    minVal = 1,
-    maxVal = 100
-)
+class DoodleExperienceMultiplier(IntegerSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = 1
+    MIN = 1
+    MAX = 100
 
-MeritMultiplier = IntegerSetting(
-    "MeritMultiplier",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = 1,
-    minVal = 1,
-    maxVal = 100
-)
+class MeritMultiplier(IntegerSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = 1
+    MIN = 1
+    MAX = 100
 
-StartAsMaxToon = BoolSetting(
-    "StartAsMaxToon",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = False
-)
+class StartAsMaxToon(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = False
 
-NewToonStartingArea = EnumSetting(
-    "NewToonStartingArea",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    enum = EStartingArea,
-    default = EStartingArea.TOONTOWN_CENTRAL
-)
+class NewToonStartingArea(EnumSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    ENUM = EStartingArea
+    DEFAULT = EStartingArea.TOONTOWN_CENTRAL
 
-PropGenerator = BoolSetting(
-    "PropGenerator",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class PropGenerator(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-ClassicFishingDocks = BoolSetting(
-    "ClassicFishingDocks",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = False
-)
+class ClassicFishingDocks(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = False
 
-PlaygroundDisneyCharacters = BoolSetting(
-    "PlaygroundDisneyCharacters",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class PlaygroundDisneyCharacters(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-ToontownCentralJukebox = BoolSetting(
-    "ToontownCentralJukebox",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = False
-)
+class ToontownCentralJukebox(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = False
 
-BuildingHelpers = BoolSetting(
-    "BuildingHelpers",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class BuildingHelpers(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-RaceGameEasterEgg = BoolSetting(
-    "RaceGameEasterEgg",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class RaceGameEasterEgg(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-DetailedVehicleRotation = BoolSetting(
-    "DetailedVehicleRotation",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class DetailedVehicleRotation(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-TimeZone = StringSetting(
-    "TimeZone",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = 'US/Eastern'
-)
+class TimeZone(StringSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = 'US/Eastern'
 
-SafezoneActivities = BoolSetting(
-    "SafezoneActivities",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class SafezoneActivities(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-CogCountMultiplier = FloatSetting(
-    "CogCountMultiplier",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = 1.0,
-    minVal = 0.1,
-    maxVal = 5.0
-)
+class CogCountMultiplier(FloatSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = 1.0
+    MIN = 0.1
+    MAX = 5.0
 
-ClassicAnimatedPropFaceOffDuration = BoolSetting(
-    "ClassicAnimatedPropFaceOffDuration",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.RETRO,
-    default = False
-)
+class ClassicAnimatedPropFaceOffDuration(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.RETRO
+    DEFAULT = False
 
-PlaygroundPassiveHealingAmount = IntegerSetting(
-    "PlaygroundPassiveHealingAmount",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = 1,
-    minVal = 1,
-    maxVal = 25
-)
+class PlaygroundPassiveHealingAmount(IntegerSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = 1
+    MIN = 1
+    MAX = 25
 
-FacilityReserveCogs = BoolSetting(
-    "FacilityReserveCogs",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = False
-)
+class FacilityReserveCogs(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = False
 
-SelfToonUp = BoolSetting(
-    "SelfToonUp",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class SelfToonUp(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-ClearGagInventoryOnDeath = BoolSetting(
-    "ClearGagInventoryOnDeath",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True
-)
+class ClearGagInventoryOnDeath(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-ClearBossRewardInventoryOnDeath = BoolSetting(
-    "ClearBossRewardInventoryOnDeath",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = False)
+class ClearBossRewardInventoryOnDeath(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = False
 
-KnockKnockDoorsHealing = BoolSetting(
-    "KnockKnockDoorsHealing",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True)
+class KnockKnockDoorsHealing(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-YearRoundPresentTreasures = BoolSetting(
-    "YearRoundPresentTreasures",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = False)
+class YearRoundPresentTreasures(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = False
 
-BossCombineGroupsUnder4Players = BoolSetting(
-    "BossCombineGroupsUnder4Players",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = False)
+class BossCombineGroupsUnder4Players(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = False
 
-ExperimentalFeatures = BoolSetting(
-    "ExperimentalFeatures",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = False)
+class ExperimentalFeatures(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = False
 
-DaisyGardensEasterEgg = BoolSetting(
-    "DaisyGardensEasterEgg",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True)
+class DaisyGardensEasterEgg(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-ProRacerMode = BoolSetting(
-    "ProRacerMode",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = False)
+class ProRacerMode(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = False
 
-SpawnFieldOffices = BoolSetting(
-    "SpawnFieldOffices",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True)
+class SpawnFieldOffices(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-BossParties = BoolSetting(
-    "BossParties",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True)
+class BossParties(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True
 
-FishTargetsInPonds = IntegerSetting(
-    "FishTargetsInPonds",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = 2,
-    minVal = 1,
-    maxVal = 10)
+class FishTargetsInPonds(IntegerSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = 2
+    MIN = 1
+    MAX = 10
 
-SpawnCogs = BoolSetting(
-    "SpawnCogs",
-    settingsFile = ServerSettingsManager,
-    category = SettingsCategory.GAME,
-    default = True)
-
-# Instantiate all classes defined here to register them.
-# A bit hacky, but better than the old system
-for item in list(globals().values()):
-    if isinstance(item, SettingBase):
-        ServerSettingsManager.settings.append(item)
+class SpawnCogs(BoolSetting):
+    SETTINGS_FILE = ServerSettingsManager
+    CATEGORY = SettingsCategory.GAME
+    DEFAULT = True

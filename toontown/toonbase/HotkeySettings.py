@@ -17,7 +17,6 @@ class HotkeySettingsMgr(TOMLSettings):
 
     def __init__(self):
         TOMLSettings.__init__(self, 'hotkeys.toml')
-        self.settings = []
 
 
 HotkeySettingsManager = HotkeySettingsMgr()
@@ -26,294 +25,177 @@ HotkeySettingsManager = HotkeySettingsMgr()
 
 
 class HotkeySetting(StringSetting):
+    SETTINGS_FILE = HotkeySettingsManager
+    @classmethod
+    def getPressed(cls) -> str:
+        return f'hotkey-{cls.getSettingString()}'
 
-    def getPressed(self) -> str:
-        return f'hotkey-{self.getSettingString()}'
-
-    def getReleased(self) -> str:
-        return f'hotkey-{self.getSettingString()}-up'
+    @classmethod
+    def getReleased(cls) -> str:
+        return f'hotkey-{cls.getSettingString()}-up'
 
 
-# == MOVEMENT ==
-MoveForward = HotkeySetting(
-    "MoveForward",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MOVEMENT,
-    default = 'w'
-)
+class MoveForward(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MOVEMENT
+    DEFAULT = 'w'
 
-MoveBackward = HotkeySetting(
-    "MoveBackward",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MOVEMENT,
-    default = 's'
-)
+class MoveBackward(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MOVEMENT
+    DEFAULT = 's'
 
-MoveLeft = HotkeySetting(
-    "MoveLeft",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MOVEMENT,
-    default = 'a'
-)
+class MoveLeft(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MOVEMENT
+    DEFAULT = 'a'
 
-MoveRight = HotkeySetting(
-    "MoveRight",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MOVEMENT,
-    default = 'd'
-)
+class MoveRight(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MOVEMENT
+    DEFAULT = 'd'
 
-Jump = HotkeySetting(
-    "Jump",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MOVEMENT,
-    default = 'space'
-)
+class Jump(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MOVEMENT
+    DEFAULT = 'space'
 
-Action = HotkeySetting(
-    "Action",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MOVEMENT,
-    default = 'e'
-)
+class Action(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MOVEMENT
+    DEFAULT = 'e'
 
-FlyDescend = HotkeySetting(
-    "FlyDescend",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MOVEMENT,
-    default = 'control'
-)
+class FlyDescend(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MOVEMENT
+    DEFAULT = 'control'
 
 # == INTERACTION ==
-ToggleBook = HotkeySetting(
-    "ToggleBook",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_INTERACTION,
-    default = 'b'
-)
+class ToggleBook(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_INTERACTION
+    DEFAULT = 'b'
 
-ExitActivity = HotkeySetting(
-    "ExitActivity",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_INTERACTION,
-    default = 'escape'
-)
+class ExitActivity(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_INTERACTION
+    DEFAULT = 'escape'
 
-PeekTasks = HotkeySetting(
-    "PeekTasks",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_INTERACTION,
-    default = 'o'
-)
+class PeekTasks(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_INTERACTION
+    DEFAULT = 'o'
 
-PeekInventory = HotkeySetting(
-    "PeekInventory",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_INTERACTION,
-    default = 'i'
-)
+class PeekInventory(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_INTERACTION
+    DEFAULT = 'i'
 
-ToggleSocialMenu = HotkeySetting(
-    "ToggleSocialMenu",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_INTERACTION,
-    default = 'p'
-)
+class ToggleSocialMenu(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_INTERACTION
+    DEFAULT = 'p'
 
-ToggleMiniMap = HotkeySetting(
-    "ToggleMiniMap",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_INTERACTION,
-    default = 'm'
-)
+class ToggleMiniMap(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_INTERACTION
+    DEFAULT = 'm'
 
-ToggleMagicMenu = HotkeySetting(
-    "ToggleMagicMenu",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_INTERACTION,
-    default = 'meta' if sys.platform == 'darwin' else 'insert'
-)
+class ToggleMagicMenu(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_INTERACTION
+    DEFAULT = 'meta' if sys.platform == 'darwin' else 'insert'
 
-TakeScreenshot = HotkeySetting(
-    "TakeScreenshot",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_INTERACTION,
-    default = 'f9'
-)
+class TakeScreenshot(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_INTERACTION
+    DEFAULT = 'f9'
 
-Chat = HotkeySetting(
-    "Chat",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_INTERACTION,
-    default = 't'
-)
+class Chat(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_INTERACTION
+    DEFAULT = 't'
 
-Interact = HotkeySetting(
-    "Interact",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_INTERACTION,
-    default = 'f'
-)
+class Interact(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_INTERACTION
+    DEFAULT = 'f'
 
 # == MISC ==
-NextCameraView = HotkeySetting(
-    "NextCameraView",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'tab'
-)
+class NextCameraView(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'tab'
 
-PreviousCameraView = HotkeySetting(
-    "PreviousCameraView",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'shift-tab'
-)
+class PreviousCameraView(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'shift-tab'
 
-ResetCameraView = HotkeySetting(
-    "ResetCameraView",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'control-tab'
-)
+class ResetCameraView(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'control-tab'
 
-CameraModeMenu = HotkeySetting(
-    "CameraModeMenu",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'f5'
-)
+class CameraModeMenu(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'f5'
 
-ZoomIn = HotkeySetting(
-    "ZoomIn",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'page_up'
-)
+class ZoomIn(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'page_up'
 
-ZoomOut = HotkeySetting(
-    "ZoomOut",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'page_down'
-)
+class ZoomOut(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'page_down'
 
-ToggleNametagVisibility = HotkeySetting(
-    "ToggleNametagVisibility",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'f2'
-)
+class ToggleNametagVisibility(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'f2'
 
-ToggleMarginVisibility = HotkeySetting(
-    "ToggleMarginVisibility",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'f3'
-)
+class ToggleMarginVisibility(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'f3'
 
-ToggleOobeCamera = HotkeySetting(
-    "ToggleOobeCamera",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'f4'
-)
+class ToggleOobeCamera(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'f4'
 
-PropGeneratorRotateModifier = HotkeySetting(
-    "PropGeneratorRotateModifier",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'z'
-)
+class PropGeneratorRotateModifier(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'z'
 
-PropGeneratorDecreaseGridSize = HotkeySetting(
-    "PropGeneratorDecreaseGridSize",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = '['
-)
+class PropGeneratorDecreaseGridSize(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = '['
 
-PropGeneratorIncreaseGridSize = HotkeySetting(
-    "PropGeneratorIncreaseGridSize",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = ']'
-)
+class PropGeneratorIncreaseGridSize(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = ']'
 
-PropGeneratorPreviousProp = HotkeySetting(
-    "PropGeneratorPreviousProp",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'mouse4'
-)
+class PropGeneratorPreviousProp(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'mouse4'
 
-PropGeneratorNextProp = HotkeySetting(
-    "PropGeneratorNextProp",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_MISC,
-    default = 'mouse5'
-)
+class PropGeneratorNextProp(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_MISC
+    DEFAULT = 'mouse5'
 
 # == DEBUG ==
-ToggleDebugOverlay = HotkeySetting(
-    "ToggleDebugOverlay",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_DEBUG,
-    default = 'shift-f1'
-)
+class ToggleDebugOverlay(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_DEBUG
+    DEFAULT = 'shift-f1'
 
-DebugFacility = HotkeySetting(
-    "DebugFacility",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_DEBUG,
-    default = 'shift-f2'
-)
+class DebugFacility(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_DEBUG
+    DEFAULT = 'shift-f2'
 
-ToggleTaskMgrOverlay = HotkeySetting(
-    "ToggleTaskMgrOverlay",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_DEBUG,
-    default = 'shift-control-f1'
-)
+class ToggleTaskMgrOverlay(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_DEBUG
+    DEFAULT = 'shift-control-f1'
 
-ToggleIvalOverlay = HotkeySetting(
-    "ToggleIvalOverlay",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_DEBUG,
-    default = 'shift-control-f2'
-)
+class ToggleIvalOverlay(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_DEBUG
+    DEFAULT = 'shift-control-f2'
 
-DebugSync = HotkeySetting(
-    "DebugSync",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_DEBUG,
-    default = 'shift-f6'
-)
+class DebugSync(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_DEBUG
+    DEFAULT = 'shift-f6'
 
-DebugGarbageCollector = HotkeySetting(
-    "DebugGarbageCollector",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_DEBUG,
-    default = 'shift-f11'
-)
+class DebugGarbageCollector(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_DEBUG
+    DEFAULT = 'shift-f11'
 
-DebugCamera = HotkeySetting(
-    "DebugCamera",
-    settingsFile = HotkeySettingsManager,
-    category = SettingsCategory.HOTKEY_DEBUG,
-    default = 'shift-f12'
-)
+class DebugCamera(HotkeySetting):
+    CATEGORY = SettingsCategory.HOTKEY_DEBUG
+    DEFAULT = 'shift-f12'
 
 
-def getAllHotkeys() -> List[HotkeySetting]:
+def getAllHotkeys() -> List[type]:
     keys = []
     for item in list(globals().values()):
-        if isinstance(item, HotkeySetting):
-            if item.settingsFile is None:
+        if isinstance(item, type) and issubclass(item, HotkeySetting) and item is not HotkeySetting:
+            if item.SETTINGS_FILE is None:
                 continue
             keys.append(item)
     return keys
-
-
-for hk in getAllHotkeys():
-    HotkeySettingsManager.settings.append(hk)

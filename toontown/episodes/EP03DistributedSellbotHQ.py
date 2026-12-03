@@ -102,7 +102,7 @@ class EP03DistributedSellbotHQ(DistributedEpisodeZone.DistributedEpisodeZone):
             hole.removeNode()
 
         # wire interaction
-        self.wires = loader.loadModel('phase_14.5/models/props/ffc')
+        self.wires = loader.loadModel('phase_14.5/models/props/ttrm_m_prp_friedChickenBucket')
         self.wires.reparentTo(self.geom)
         self.wires.setPos(-30, -108, 0.29)
         cSphere = CollisionSphere(0.0, 0.0, 0.0, 8)

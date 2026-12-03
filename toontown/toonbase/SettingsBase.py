@@ -1,14 +1,15 @@
 # SettingsBase
 # Created by drewc Apr 15 2024
 import enum
-from typing import Any
+from typing import Any, ClassVar
 
 from direct.directnotify import DirectNotifyGlobal
 
+from otp.settings.TOMLSettings import TOMLSettings
 from toontown.datapack.DataPackManager import DataPackManager
 
 
-class SettingsCategory:
+class SettingsCategory(enum.Enum):
     GAME = 'GAME'
     SOUND = 'SOUND'
     VIDEO = 'VIDEO'
@@ -40,136 +41,139 @@ class SettingsWarning(enum.Enum):
 
 class SettingBase:
     notify = DirectNotifyGlobal.directNotify.newCategory('RealmsSettings')
-    def __init__(self, identifier, settingsFile, category, prefix, default=None, changeWarning=None, onUpdate=None):
-        self.identifier = identifier
-        self.category = category
-        self.prefix = prefix
-        self.default = default
-        self.settingsFile = settingsFile
-        self.changeWarning = changeWarning
-        self.onUpdateCommand = onUpdate
+    CATEGORY: ClassVar[SettingsCategory] = SettingsCategory.GAME
+    PREFIX: ClassVar[str] = '?'
+    DEFAULT: ClassVar[Any] = None
+    CHANGE_WARNING: ClassVar[SettingsWarning | None] = None
+    SETTINGS_FILE: ClassVar[TOMLSettings]
 
-        if self.getSettingString() not in self.settingsFile.get(self.category, {}):
-            self.set(self.default, False)
-
-    def set(self, value, update=True) -> bool:
-        self.notify.info(f'Setting {self.getSettingDisplayName()} to {value}')
-        if self.validate(value):
-            settings = self.settingsFile
-            settings.setSetting(self.category, self.getSettingString(), value)
+    @classmethod
+    def set(cls, value, update=True) -> bool:
+        cls.notify.info(f'Setting {cls.getSettingDisplayName()} to {value}')
+        if cls.validate(value):
+            settings = cls.SETTINGS_FILE
+            settings.setSetting(cls.CATEGORY.value, cls.getSettingString(), value)
             if update:
-                self.onUpdate()
+                cls.onUpdate(value)
             return True
         return False
 
-    def validate(self, value):
+    @classmethod
+    def validate(cls, value) -> bool:
         return True
 
-    def onUpdate(self):
-        if self.onUpdateCommand:
-            self.onUpdateCommand(self.get())
+    @classmethod
+    def onUpdate(cls, value):
         return
 
-    def get(self):
-        self.notify.debug(f'Fetching {self.getSettingString()}')
-        _val = self.settingsFile.get(self.category, {}).get(self.getSettingString(), self.default)
+    @classmethod
+    def get(cls):
+        cls.notify.debug(f'Fetching {cls.getSettingString()}')
+        _val = cls.SETTINGS_FILE.get(cls.CATEGORY.value, {}).get(cls.getSettingString(), cls.DEFAULT)
 
-        if not self.validate(_val):
-            return self.default
+        if not cls.validate(_val):
+            return cls.DEFAULT
         return _val
 
-    def getSettingString(self):
-        return f'{self.prefix}{self.identifier}'
+    @classmethod
+    def getSettingString(cls):
+        return f'{cls.PREFIX}{cls.__name__}'
 
-    def getSettingDisplayName(self):
-        return DataPackManager.getLocalizedText(f'#Setting_{self.getSettingString()}')
+    @classmethod
+    def getSettingDisplayName(cls):
+        return DataPackManager.getLocalizedText(f'#Setting_{cls.getSettingString()}')
 
-    def getSettingDescription(self):
-        return DataPackManager.getLocalizedText(f'#SettingDesc_{self.getSettingString()}', mustExist=True)
+    @classmethod
+    def getSettingDescription(cls):
+        return DataPackManager.getLocalizedText(f'#SettingDesc_{cls.getSettingString()}', mustExist=True)
 
 
 class BoolSetting(SettingBase):
-    def __init__(self, identifier, settingsFile, default=True, **kwargs):
-        SettingBase.__init__(self, identifier, settingsFile, prefix='b', default=default, **kwargs)
+    PREFIX = 'b'
+    DEFAULT = True
 
-    def validate(self, value):
+    @classmethod
+    def validate(cls, value) -> bool:
         return isinstance(value, bool)
 
 
 class IntegerSetting(SettingBase):
-    def __init__(self, identifier, settingsFile, minVal=0, maxVal=100, step=1, default=0, **kwargs):
-        self.minVal = minVal
-        self.maxVal = maxVal
-        self.step = step
-        SettingBase.__init__(self, identifier, settingsFile, prefix='i', default=default, **kwargs)
+    PREFIX: ClassVar[str] = 'i'
+    MIN: ClassVar[int] = 0
+    MAX: ClassVar[int] = 100
+    STEP: ClassVar[int] = 1
+    DEFAULT: ClassVar[int] = 0
 
-    def validate(self, value):
+    @classmethod
+    def validate(cls, value) -> bool:
         if not isinstance(value, int):
-            self.notify.warning(f"setting {self.identifier} to {value} failed: is not int")
+            cls.notify.warning(f"setting {cls.__name__} to {value} failed: is not int")
             return False
-        if not self.minVal <= value <= self.maxVal:
-            self.notify.warning(f"setting {self.identifier} to {value} failed: is not in range")
+        if not cls.MIN <= value <= cls.MAX:
+            cls.notify.warning(f"setting {cls.__name__} to {value} failed: is not in range")
             return False
         return True
 
 
 class FloatSetting(SettingBase):
-    def __init__(self, identifier, settingsFile, minVal=0.0, maxVal=1.0, **kwargs):
-        self.minVal = minVal
-        self.maxVal = maxVal
-        SettingBase.__init__(self, identifier, settingsFile, prefix='f', **kwargs)
+    PREFIX: ClassVar[str] = 'f'
+    MIN: ClassVar[float] = 0.0
+    MAX: ClassVar[float] = 1.0
+    DEFAULT: ClassVar[float] = 0.0
 
-    def validate(self, value):
+    @classmethod
+    def validate(cls, value) -> bool:
         if not isinstance(value, (float, int)):
             return False
-        if not self.minVal <= value <= self.maxVal:
-            self.notify.warning(f"setting {self.identifier} to {value} failed: is not in range")
+        if not cls.MIN <= value <= cls.MAX:
+            cls.notify.warning(f"setting {cls.__name__} to {value} failed: is not in range")
             return False
         return True
 
 
 class StringSetting(SettingBase):
-    def __init__(self, identifier, settingsFile, **kwargs):
-        SettingBase.__init__(self, identifier, settingsFile, prefix='s', **kwargs)
+    PREFIX: ClassVar[str] = 's'
 
-    def validate(self, value):
+    @classmethod
+    def validate(cls, value):
         return isinstance(value, str)
 
 
 class ListSetting(SettingBase):
-    def __init__(self, identifier, settingsFile, listType=Any, length=-1, **kwargs):
-        self.listType = listType
-        self.length = length
-        SettingBase.__init__(self, identifier, settingsFile, prefix='l', **kwargs)
+    PREFIX: ClassVar[str] = 'l'
+    TYPE: ClassVar[type] = Any
+    LENGTH: ClassVar[int] = -1
 
-    def validate(self, value):
+    @classmethod
+    def validate(cls, value):
         return isinstance(value, list)
 
 
 class EnumSetting(IntegerSetting):
-    def __init__(self, identifier, settingsFile, enum, **kwargs):
-        self.enum = enum
-        IntegerSetting.__init__(self, identifier, settingsFile, **kwargs)
+    ENUM = None
 
-    def set(self, value, update=True):
-        self.notify.debug(f'Setting {self.getSettingDisplayName()} to {value}')
-        if self.validate(value):
-            settings = self.settingsFile
-            settings.setSetting(self.category, self.getSettingString(), value.value)
+    @classmethod
+    def set(cls, value, update=True) -> bool:
+        cls.notify.debug(f'Setting {cls.getSettingDisplayName()} to {value}')
+        if cls.validate(value):
+            settings = cls.SETTINGS_FILE
+            settings.setSetting(cls.CATEGORY, cls.getSettingString(), value)
             if update:
-                self.onUpdate()
+                cls.onUpdate(value)
             return True
         return False
 
-    def get(self):
-        self.notify.debug(f'Fetching {self.getSettingString()}')
-        _val = self.settingsFile.get(self.category, {}).get(self.getSettingString(), self.default)
+    @classmethod
+    def get(cls):
+        cls.notify.debug(f'Fetching {cls.getSettingString()}')
+        _val = cls.SETTINGS_FILE.get(cls.CATEGORY, {}).get(cls.getSettingString(), cls.DEFAULT)
         if isinstance(_val, int):
-            _val = self.enum(_val)
-        if not self.validate(_val):
-            return self.default
+            _val = cls.ENUM(_val)
+        if not cls.validate(_val):
+            return cls.DEFAULT
         return _val
 
-    def validate(self, value):
+    @classmethod
+    def validate(cls, value) -> bool:
         return True
 
