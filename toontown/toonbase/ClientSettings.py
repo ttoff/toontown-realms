@@ -162,6 +162,7 @@ class WantDiscordRPC(BoolSetting):
     SETTINGS_FILE = ClientSettingsManager
     CATEGORY = SettingsCategory.GAME
     DEFAULT = True
+    CHANGE_WARNING = SettingsWarning.SWRestart
 
 # == AUDIO ==
 

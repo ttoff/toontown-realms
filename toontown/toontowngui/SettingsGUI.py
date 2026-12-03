@@ -69,7 +69,7 @@ class ColorPickerOption(DirectButton):
     buttonShader = Shader.load(Shader.SLGLSL, vertex = 'phase_3/shaders/ttoff_sha_ui_generic.vert',
                                fragment = 'phase_3/shaders/ttoff_sha_ui_settings_color_pick_button.frag')
 
-    def __init__(self, settingsScreen, setting: ListSetting, parent = hidden, includedSwatches = [],
+    def __init__(self, settingsScreen, setting: type[ListSetting], parent = hidden, includedSwatches = [],
                  **kwargs):
         """
         :param settingsScreen: The parent Settings Screen
@@ -206,7 +206,7 @@ class DropdownOption(DirectButton):
          gui.find('**/dropdown_bottom_hover'))
     )
 
-    def __init__(self, settingsScreen, setting: EnumSetting, parent = hidden, isGameSetting = True, **kwargs):
+    def __init__(self, settingsScreen, setting: type[EnumSetting], parent = hidden, isGameSetting = True, **kwargs):
         """
         :param settingsScreen: The parent Settings Screen
         :param settingString: The setting key as seen in settings.json
@@ -215,7 +215,7 @@ class DropdownOption(DirectButton):
         :param kwargs: extra key word args if needed
         """
         self.settingsScreen = settingsScreen
-        self.setting: EnumSetting = setting
+        self.setting: type[EnumSetting] = setting
 
         if isGameSetting:
             text = DataPackManager.getLocalizedText(f'#SettingEnum_{self.setting.ENUM.__name__}__{self.setting.get().name}')
@@ -412,7 +412,7 @@ class ToggleOption(DirectButton):
     offTextures = (gui.find('**/off_up'), gui.find('**/off_down'),
                    gui.find('**/off_rollover'), gui.find('**/off_inactive'))
 
-    def __init__(self, settingsScreen, setting: BoolSetting, parent = hidden, category = 'game', **kwargs):
+    def __init__(self, settingsScreen, setting: type[BoolSetting], parent = hidden, category = 'game', **kwargs):
         """
         :param settingsScreen: The parent Settings Screen
         :param settingString: The setting key as seen in settings.json
@@ -609,7 +609,7 @@ class SliderOption(DirectFrame):
     closeTextures = (buttonModel.find('**/close_button_normal'), buttonModel.find('**/close_button_click'),
                      buttonModel.find('**/close_button_hover'), buttonModel.find('**/close_button_click'))
 
-    def __init__(self, settingsScreen, setting: Union[FloatSetting, IntegerSetting], parent = hidden,
+    def __init__(self, settingsScreen, setting: type[FloatSetting] | type[IntegerSetting], parent = hidden,
                  minimum = None , maximum = None, multiplier = 1, unit = "", **kwargs):
         """
         :param settingsScreen: The parent Settings Screen

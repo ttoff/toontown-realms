@@ -193,7 +193,8 @@ class SettingsScreen(DirectFrame, FSM):
             ToggleOption(self, ClientSettings.CogInteraction),
             ToggleOption(self, ClientSettings.PropGeneratorCollisions),
             DropdownOption(self, ClientSettings.DefaultCameraMode),
-            ToggleOption(self, ClientSettings.AllowServerPATScreens)
+            ToggleOption(self, ClientSettings.AllowServerPATScreens),
+            ToggleOption(self, ClientSettings.WantDiscordRPC)
         ]
         if platform == 'win32':
             self.gameOptions.append(DropdownOption(self, ClientSettings.ScreenshotDirectory))
