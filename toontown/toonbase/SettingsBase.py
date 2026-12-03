@@ -157,7 +157,7 @@ class EnumSetting(IntegerSetting):
         cls.notify.debug(f'Setting {cls.getSettingDisplayName()} to {value}')
         if cls.validate(value):
             settings = cls.SETTINGS_FILE
-            settings.setSetting(cls.CATEGORY, cls.getSettingString(), value)
+            settings.setSetting(cls.CATEGORY.value, cls.getSettingString(), value)
             if update:
                 cls.onUpdate(value)
             return True
@@ -166,7 +166,7 @@ class EnumSetting(IntegerSetting):
     @classmethod
     def get(cls):
         cls.notify.debug(f'Fetching {cls.getSettingString()}')
-        _val = cls.SETTINGS_FILE.get(cls.CATEGORY, {}).get(cls.getSettingString(), cls.DEFAULT)
+        _val = cls.SETTINGS_FILE.get(cls.CATEGORY.value, {}).get(cls.getSettingString(), cls.DEFAULT)
         if isinstance(_val, int):
             _val = cls.ENUM(_val)
         if not cls.validate(_val):
